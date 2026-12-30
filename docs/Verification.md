@@ -2,7 +2,7 @@
 
 ## Test coverage
 
-The initial publication was checked locally on macOS ARM64 with Python 3.12.5 and 3.14.6. The [CI runs](https://github.com/WHYBLANCKK/Veyltrace/actions/workflows/verify.yml) show the latest results for each runner and revision.
+GitHub Actions runs the clean installation and dashboard checks on Linux, Windows and Intel macOS with Python 3.12 and 3.14. Local checks on Apple Silicon use Python 3.12.5 and 3.14.6. The [CI runs](https://github.com/WHYBLANCKK/Veyltrace/actions/workflows/verify.yml) show the latest results for each runner and revision.
 
 | Check | Scope |
 | --- | --- |
