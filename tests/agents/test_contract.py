@@ -82,12 +82,24 @@ def test_unexpected_failure_discards_partial_observations(specialist, make_conte
 
 
 @pytest.mark.parametrize("specialist", AGENTS)
-def test_offline_demo(specialist, make_context, investigate):
+def test_offline_demo(specialist, make_context):
     ctx = make_context(demo="scenario_3")
-    with (patch("socket.socket.connect") as connect, patch("socket.getaddrinfo") as dns):
-        assert investigate(specialist(), ctx).outcome == Outcome.COMPLETED
-        connect.assert_not_called()
-        dns.assert_not_called()
+
+    async def run():
+        # Windows asyncio creates a loopback socket pair when the loop starts.
+        # Only intercept network calls during the investigation itself.
+        with (patch("socket.socket.connect") as connect, patch("socket.getaddrinfo") as dns):
+            result = await specialist().investigate(ctx)
+            assert result.outcome == Outcome.COMPLETED
+            assert result.agent == specialist.agent and result.run == ctx.run
+            assert AgentResult.model_validate_json(result.model_dump_json()) == result
+            for observation in result.observations:
+                assert observation.signal is not None
+                assert tuple(e.ref for e in ctx.resolve(observation)) == observation.evidence
+            connect.assert_not_called()
+            dns.assert_not_called()
+
+    asyncio.run(run())
 
 
 def test_concurrent_shared_instances_do_not_mix_cases():
