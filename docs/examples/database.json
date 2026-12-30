@@ -1,0 +1,4 @@
+[
+  {"case_id":"db-01","event_id":"D1","timestamp":"2026-08-06T14:22:11Z","event_type":"port_scan","machine_id":"SRV-DB-001","source_ip":"198.51.100.23"},
+  {"case_id":"db-01","event_id":"D2","timestamp":"2026-08-06T14:22:45Z","event_type":"login_failure","machine_id":"SRV-DB-001","source_ip":"198.51.100.23","user_id":"admin"}
+]

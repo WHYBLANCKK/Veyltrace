@@ -1,0 +1,122 @@
+[
+  {
+    "timestamp": "2026-08-06T09:12:33Z",
+    "event_type": "login_failure",
+    "source_ip": "103.45.67.89",
+    "user_id": "jsmith",
+    "machine_id": "WS-LT-0042",
+    "hostname": "DESKTOP-HR41",
+    "severity": "medium",
+    "details": "Failed login attempt #3 for user jsmith from external IP"
+  },
+  {
+    "timestamp": "2026-08-06T09:12:45Z",
+    "event_type": "login_failure",
+    "source_ip": "103.45.67.89",
+    "user_id": "jsmith",
+    "machine_id": "WS-LT-0042",
+    "hostname": "DESKTOP-HR41",
+    "severity": "medium",
+    "details": "Failed login attempt #4 for user jsmith from external IP"
+  },
+  {
+    "timestamp": "2026-08-06T09:13:02Z",
+    "event_type": "login_failure",
+    "source_ip": "103.45.67.89",
+    "user_id": "jsmith",
+    "machine_id": "WS-LT-0042",
+    "hostname": "DESKTOP-HR41",
+    "severity": "high",
+    "details": "Failed login attempt #5 for user jsmith - account lockout triggered"
+  },
+  {
+    "timestamp": "2026-08-06T09:14:18Z",
+    "event_type": "login_success",
+    "source_ip": "103.45.67.89",
+    "user_id": "jsmith",
+    "machine_id": "WS-LT-0042",
+    "hostname": "DESKTOP-HR41",
+    "severity": "critical",
+    "details": "Successful login after 5 failures - possible credential compromise"
+  },
+  {
+    "timestamp": "2026-08-06T09:15:44Z",
+    "event_type": "file_access",
+    "source_ip": "103.45.67.89",
+    "user_id": "jsmith",
+    "machine_id": "WS-LT-0042",
+    "hostname": "DESKTOP-HR41",
+    "severity": "high",
+    "details": "Bulk file access detected: 847 files accessed in 60 seconds from Finance share"
+  },
+  {
+    "timestamp": "2026-08-06T09:16:01Z",
+    "event_type": "data_exfiltration",
+    "source_ip": "103.45.67.89",
+    "user_id": "jsmith",
+    "machine_id": "WS-LT-0042",
+    "hostname": "DESKTOP-HR41",
+    "severity": "critical",
+    "details": "Outbound data transfer: 2.3 GB uploaded to external IP 45.33.201.99"
+  },
+  {
+    "timestamp": "2026-08-06T14:22:11Z",
+    "event_type": "port_scan",
+    "source_ip": "198.51.100.23",
+    "user_id": "unknown",
+    "machine_id": "SRV-DB-001",
+    "hostname": "DB-SERVER-PRIMARY",
+    "severity": "high",
+    "details": "Port scan detected targeting ports 3306, 5432, 27017 (database ports)"
+  },
+  {
+    "timestamp": "2026-08-06T14:22:45Z",
+    "event_type": "login_failure",
+    "source_ip": "198.51.100.23",
+    "user_id": "admin",
+    "machine_id": "SRV-DB-001",
+    "hostname": "DB-SERVER-PRIMARY",
+    "severity": "high",
+    "details": "Failed login attempt on database server with default admin credentials"
+  },
+  {
+    "timestamp": "2026-08-06T14:23:12Z",
+    "event_type": "malware_detection",
+    "source_ip": "192.168.1.55",
+    "user_id": "mwilson",
+    "machine_id": "WS-LT-0078",
+    "hostname": "DESKTOP-ACCT7",
+    "severity": "critical",
+    "details": "Trojan.GenericKD.46581234 detected in C:\\Users\\mwilson\\Downloads\\invoice_final.exe"
+  },
+  {
+    "timestamp": "2026-08-06T14:24:00Z",
+    "event_type": "process_spawn",
+    "source_ip": "192.168.1.55",
+    "user_id": "mwilson",
+    "machine_id": "WS-LT-0078",
+    "hostname": "DESKTOP-ACCT7",
+    "severity": "critical",
+    "details": "Suspicious process spawned: powershell.exe -enc BASE64_COMMAND connecting to C2 server 91.234.99.12"
+  },
+  {
+    "timestamp": "2026-08-06T18:45:33Z",
+    "event_type": "privilege_escalation",
+    "source_ip": "192.168.1.102",
+    "user_id": "intern01",
+    "machine_id": "WS-LT-0099",
+    "hostname": "DESKTOP-INTERN1",
+    "severity": "critical",
+    "details": "User intern01 added to Domain Admins group via compromised service account"
+  },
+  {
+    "timestamp": "2026-08-06T18:46:15Z",
+    "event_type": "lateral_movement",
+    "source_ip": "192.168.1.102",
+    "user_id": "intern01",
+    "machine_id": "SRV-DC-001",
+    "hostname": "DOMAIN-CONTROLLER",
+    "severity": "critical",
+    "details": "RDP connection from intern01 workstation to Domain Controller detected"
+  }
+]

@@ -1,0 +1,3 @@
+case_id,event_id,timestamp,event_type,machine_id,source_ip,user_id
+db-01,D1,2026-08-06T14:22:11Z,port_scan,SRV-DB-001,198.51.100.23,
+db-01,D2,2026-08-06T14:22:45Z,login_failure,SRV-DB-001,198.51.100.23,admin

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veyltrace"
+version = "0.1.0"
+readme = "README.md"
+description = "Local multi-agent incident investigation system"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["pydantic>=2.13.4,<3", "starlette>=1.11.2,<2", "uvicorn>=0.58,<1"]
+
+[project.urls]
+Repository = "https://github.com/WHYBLANCKK/Veyltrace"
+Issues = "https://github.com/WHYBLANCKK/Veyltrace/issues"
+
+[project.scripts]
+veyltrace = "backend.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest>=9.1.1,<10", "httpx>=0.29,<1"]
+
+[tool.setuptools.packages.find]
+include = ["backend", "backend.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.setuptools.package-data]
+"backend.ingestion" = ["data/*.json"]
+"backend.frontend" = ["*.html", "*.js", "*.css", "*.svg"]
