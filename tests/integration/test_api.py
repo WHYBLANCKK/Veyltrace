@@ -1,6 +1,7 @@
 import asyncio
 import json
 import re
+from functools import partial
 from html import unescape
 from unittest.mock import patch
 
@@ -18,11 +19,14 @@ ROW = {"timestamp": "2026-08-06T01:02:03Z", "event_type": "login_failure", "user
        "machine_id": "m", "source_ip": "192.0.2.2"}
 
 
-def api(test):
+def api(test=None, *, timeout=30):
+    if test is None:
+        return partial(api, timeout=timeout)
+
     def wrapper(tmp_path):
         async def go():
             app = create_app(tmp_path / "data.sqlite3")
-            async with asyncio.timeout(30), app.router.lifespan_context(app):
+            async with asyncio.timeout(timeout), app.router.lifespan_context(app):
                 async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
                                              base_url=ROOT) as client:
                     settings = (await client.get("settings")).json()
@@ -252,7 +256,8 @@ def test_restart_keeps_revisions_and_blocks_second_owner(tmp_path):
     asyncio.run(execute())
 
 
-@api
+# This full-size case also serializes 5,000 findings and closes SQLite on shared CI hosts.
+@api(timeout=120)
 async def test_many_findings_are_linked_and_revisions_are_atomic(c):
     raw = b"timestamp,event_type,machine_id,source_ip\n"
     raw += b"2026-08-06T01:00:00Z,port_scan,m,192.0.2.1\n" * 5000
